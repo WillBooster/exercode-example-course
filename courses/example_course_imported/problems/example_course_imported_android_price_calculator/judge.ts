@@ -3,8 +3,8 @@ import path from 'node:path';
 
 import {
   DecisionCode,
-  runCommandInTemporaryPackageManagerProject,
   type PackageManagerCommandRunResult,
+  runCommandInTemporaryPackageManagerProject,
 } from '@exercode/problem-utils';
 import { commandJudgePreset } from '@exercode/problem-utils/presets/command';
 
@@ -22,23 +22,14 @@ interface AndroidTestRunResult extends PackageManagerCommandRunResult {
   gradleStatus: number | undefined;
 }
 
-await commandJudgePreset<
-  { id: string },
-  AndroidTestRunResult
->(import.meta.dirname, {
+await commandJudgePreset<{ id: string }, AndroidTestRunResult>(import.meta.dirname, {
   buildSubmission: false,
   runTimeoutSeconds: TIME_LIMIT_SECONDS,
   readTestCases: () => Promise.resolve([{ id: 'android_unit_tests' }]),
   resolveInput: async ({ cwd }) => {
-    const learnerSourceDirectory = path.join(
-      cwd,
-      'app/src/main/java/com/willbooster/example'
-    );
+    const learnerSourceDirectory = path.join(cwd, 'app/src/main/java/com/willbooster/example');
     await fs.mkdir(learnerSourceDirectory, { recursive: true });
-    await fs.copyFile(
-      path.join(cwd, 'PriceCalculator.kt'),
-      path.join(learnerSourceDirectory, 'PriceCalculator.kt')
-    );
+    await fs.copyFile(path.join(cwd, 'PriceCalculator.kt'), path.join(learnerSourceDirectory, 'PriceCalculator.kt'));
     return '';
   },
   runCommand: async ({ cwd, env, timeLimitSeconds }) => {

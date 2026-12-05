@@ -1,5 +1,5 @@
-import React from 'react';
 import { cleanup, fireEvent, render, screen } from '@testing-library/react';
+import React from 'react';
 import { afterEach, describe, expect, test } from 'vitest';
 
 import PriceCalculator from '../src/PriceCalculator.jsx';

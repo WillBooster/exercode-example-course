@@ -14,7 +14,6 @@ b = int(input())
 print(a - b)
 ```
 
-
 <!-- chat -->
 
 ## Pythonでの足し算
@@ -28,5 +27,3 @@ a = int(input())
 b = int(input())
 print(a + b)
 ```
-
-
