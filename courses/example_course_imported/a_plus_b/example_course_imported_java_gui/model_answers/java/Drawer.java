@@ -6,6 +6,7 @@ import javax.swing.*;
  * This program displays a triangle in a window
  */
 class Triangle {
+
     private int[] xPoints;
     private int[] yPoints;
 
@@ -24,12 +25,13 @@ class Triangle {
 }
 
 class TrianglePanel extends JPanel {
+
     private Triangle triangle;
 
     public TrianglePanel() {
         // Create a triangle with these three points
-        int[] xPoints = {150, 50, 250};
-        int[] yPoints = {50, 200, 200};
+        int[] xPoints = { 150, 50, 250 };
+        int[] yPoints = { 50, 200, 200 };
         triangle = new Triangle(xPoints, yPoints);
     }
 
@@ -42,6 +44,7 @@ class TrianglePanel extends JPanel {
 }
 
 public class Drawer {
+
     public static void main(String[] args) {
         JFrame frame = new JFrame("Drawer");
         frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);

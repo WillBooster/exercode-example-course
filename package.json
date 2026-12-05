@@ -1,13 +1,35 @@
 {
   "name": "exercode-example-course",
   "private": true,
+  "license": "UNLICENSED",
+  "author": "WillBooster Inc.",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/WillBooster/exercode-example-course.git"
+  },
   "type": "module",
+  "scripts": {
+    "test": "bun run exercode-problem courses --only example_course_imported_html_css --only example_course_imported_js_browser",
+    "test/ci-setup": "bun run exercode-browser browsers install chrome-headless-shell",
+    "cleanup": "bun wb lint --fix --format",
+    "format": "bun wb lint --format",
+    "lint": "bun wb lint",
+    "lint-fix": "bun wb lint --fix",
+    "verify": "bun wb verify",
+    "verify-full": "bun wb verify --full",
+    "test/ci": "bun wb test-on-ci",
+    "prepare": "(bun lefthook install || true) && (test ! -f .lefthook/normalize-bun-lockfile.sh || bash .lefthook/normalize-bun-lockfile.sh)"
+  },
   "dependencies": {
     "@exercode/problem-utils": "4.2.1",
     "@exercode/problem-utils-browser": "2.0.2"
   },
-  "scripts": {
-    "test": "bun run exercode-problem courses --only example_course_imported_html_css --only example_course_imported_js_browser",
-    "test/ci-setup": "bun run exercode-browser browsers install chrome-headless-shell"
-  }
+  "devDependencies": {
+    "@willbooster/prettier-config": "10.4.0",
+    "@willbooster/wb": "24.3.3",
+    "lefthook": "2.2.4",
+    "prettier": "3.10.1",
+    "prettier-plugin-java": "2.12.0"
+  },
+  "prettier": "@willbooster/prettier-config"
 }

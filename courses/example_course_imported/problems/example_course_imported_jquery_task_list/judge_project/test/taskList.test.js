@@ -31,7 +31,7 @@ describe('initializeTaskList', () => {
     expect(
       $('#task-list li')
         .toArray()
-        .map((element) => $(element).text()),
+        .map((element) => $(element).text())
     ).toEqual(['資料を読む', 'メモを書く']);
     expect($('#task-title').val()).toBe('');
   });

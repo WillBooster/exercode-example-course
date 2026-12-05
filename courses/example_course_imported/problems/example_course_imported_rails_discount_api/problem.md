@@ -48,5 +48,5 @@ render json: { total: 計算結果 }
 `unit_price=500`、`quantity=2`、`discount_percent=20`のとき、次のJSONを返します。
 
 ```json
-{"total":800}
+{ "total": 800 }
 ```

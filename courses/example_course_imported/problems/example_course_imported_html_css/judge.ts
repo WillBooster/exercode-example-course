@@ -1,6 +1,7 @@
+import assert from 'node:assert';
+
 import { DecisionCode } from '@exercode/problem-utils';
 import { browserJudgePreset, type BrowserJudgeTestCase } from '@exercode/problem-utils-browser';
-import assert from 'node:assert';
 
 const TEST_CASES: readonly BrowserJudgeTestCase[] = [
   [
