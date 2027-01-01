@@ -5,7 +5,7 @@
   "automerge": false,
   "packageRules": [
     {
-      "description": "Renovate and GitHub heed only required checks, and `all-problems-judged` must stay optional for pull requests of people. Our automation merges instead, once every problem was judged",
+      "description": "Renovate counts a skipped check as passed, and `all-problems-judged` is skipped if a changed problem was not judged. Our automation merges instead, once both judge checks succeeded",
       "matchPackageNames": ["*"],
       "automerge": false,
     },
