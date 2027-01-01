@@ -1,0 +1,78 @@
+name: Judge
+'on':
+  # No path filter: a check that does not exist blocks a merge that requires it.
+  pull_request: null
+  push:
+    branches: [main]
+  workflow_dispatch: null
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+permissions:
+  contents: read
+jobs:
+  judge-problems:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      # GitHub's runners come with an Android SDK whose licenses are accepted; the one of mise lacks them.
+      MISE_DISABLE_TOOLS: android-sdk
+    outputs:
+      not-judged-count: ${{ steps.judge.outputs.not-judged-count }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: jdx/mise-action@a5ec3d509d64a7ab52a24d42140b1d69468bb72d # v5.7.1
+      - name: Install dependencies
+        run: bun install --frozen-lockfile
+      # Judging cannot see every mistake in a problem that has its own judge, e.g. broken front matter.
+      - name: Validate all problems and courses
+        run: |
+          find courses -name problem.md -printf '%h\0' | xargs -0 bun run exercode-problem validate-problem
+          bun run exercode-problem validate-course courses/*
+      - name: Install the browser and the display tools that judges use
+        run: |
+          bun run test/ci-setup
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq --no-install-recommends maim time x11-utils xdotool xvfb
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        id: gradle-cache
+        with:
+          path: |
+            ~/.gradle/caches
+            ~/.android
+          key: ${{ runner.os }}-gradle-${{ hashFiles('mise.toml', 'courses/**/judge_project/**/*.gradle.kts') }}
+      # The judge runs Gradle offline, as production does.
+      - if: ${{ steps.gradle-cache.outputs.cache-hit != 'true' }}
+        name: Download the packages of the Android problem
+        run: |
+          problem=courses/example_course_imported/problems/example_course_imported_android_price_calculator
+          project=$(mktemp -d)
+          cp -R "$problem/judge_project/." "$project"
+          sources="$project/app/src/main/java/com/willbooster/example"
+          mkdir -p "$sources"
+          cp "$problem"/model_answers/*/PriceCalculator.kt "$sources"
+          gradle --no-daemon --project-dir "$project" testDebugUnitTest
+      - name: Judge the affected problems
+        id: judge
+        run: |
+          case "$GITHUB_EVENT_NAME" in
+            # The first parent of the merge commit is the base branch.
+            pull_request) selection=(--changed-since HEAD^1) ;;
+            push) selection=(--changed-since "$BEFORE") ;;
+            *) selection=(--sample) ;;
+          esac
+          bun run exercode-problem courses "${selection[@]}" --concurrency 2
+        env:
+          BEFORE: ${{ github.event.before }}
+  # `success` only when every affected problem was judged and passed; skipped otherwise. Do not require
+  # this check: GitHub accepts a skipped one, and a person may merge a problem that only a person can score.
+  all-problems-judged:
+    needs: judge-problems
+    if: ${{ needs.judge-problems.outputs.not-judged-count == '0' }}
+    runs-on: ubuntu-latest
+    permissions: {}
+    steps:
+      - run: echo 'Every affected problem was judged.'
