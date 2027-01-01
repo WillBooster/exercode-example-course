@@ -8,7 +8,14 @@ import {
 import { commandJudgePreset } from '@exercode/problem-utils/presets/command';
 
 const TIME_LIMIT_SECONDS = 60;
-const PROJECT_FILE_PATHS = ['package.json', 'bun.lock', 'vitest.config.js', 'test/PriceCalculator.test.jsx'] as const;
+// Without its own tsconfig.json, Vite uses one from a directory above the project.
+const PROJECT_FILE_PATHS = [
+  'package.json',
+  'bun.lock',
+  'tsconfig.json',
+  'vitest.config.js',
+  'test/PriceCalculator.test.jsx',
+] as const;
 
 interface ReactTestRunResult extends PackageManagerCommandRunResult {
   reactTestStatus: number | undefined;
