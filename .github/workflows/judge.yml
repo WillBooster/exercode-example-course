@@ -17,6 +17,8 @@ jobs:
     env:
       # GitHub's runners come with an Android SDK whose licenses are accepted; the one of mise lacks them.
       MISE_DISABLE_TOOLS: android-sdk
+      # The time zone in which Exercode judges.
+      TZ: Asia/Tokyo
     outputs:
       not-judged-count: ${{ steps.judge.outputs.not-judged-count }}
     steps:
