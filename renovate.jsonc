@@ -1,7 +1,7 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "extends": ["github>WillBooster/willbooster-configs:renovate.jsonc"],
-  // For the lockfile maintenance, which no package rule matches. The rule below is for what the preset's rules turn on.
+  // For the lockfile maintenance, which has no package name to match. The rule below is for what the preset's rules turn on.
   "automerge": false,
   "packageRules": [
     {
