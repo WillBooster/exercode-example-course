@@ -524,3 +524,20 @@ TEST_CASE_RESULT {"testCaseId":"01_small_1","decisionCode":2000,"exitStatus":0,"
 | 1100   | BUILD_ERROR            |
 
 すべてのテストケースで `decisionCode` が `2000` であれば、模範解答がすべてのテストケースを通過することを確認できます。
+
+### Pull Requestでの自動判定（CI）
+
+`.github/workflows/judge.yml` が、変更の影響を受ける問題の模範解答を判定します。結果は2つのチェックに表示されます。
+
+- `judge-problems`：模範解答が正解にならない場合や、誤答例（`model_answers.fails`）が不正解にならない場合に失敗します。マージに必須です。
+- `all-problems-judged`：影響を受ける問題をすべて自動で判定できた場合だけ成功します。人が採点する問題を変更するとスキップされます。GitHubはスキップを合格として扱うため、必須にしないでください。
+
+`judge-problems` は、リポジトリのルールセット「Judge problems」で必須にしています。
+必須をやめるには、管理者が次のコマンドでルールセットを削除します。
+
+```bash
+id=$(gh api repos/WillBooster/exercode-example-course/rulesets --jq '.[] | select(.name == "Judge problems") | .id')
+gh api --method DELETE "repos/WillBooster/exercode-example-course/rulesets/$id"
+```
+
+ワークフローも取り除く場合は、先にルールセットを削除してください。逆の順では、チェックが作られないため、どのPull Requestもマージできなくなります。
