@@ -524,3 +524,5 @@ TEST_CASE_RESULT {"testCaseId":"01_small_1","decisionCode":2000,"exitStatus":0,"
 | 1100   | BUILD_ERROR            |
 
 すべてのテストケースで `decisionCode` が `2000` であれば、模範解答がすべてのテストケースを通過することを確認できます。
+
+<!-- test -->
