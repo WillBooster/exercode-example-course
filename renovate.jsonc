@@ -1,6 +1,8 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "extends": ["github>WillBooster/willbooster-configs:renovate.jsonc"],
+  // For the lockfile maintenance, which no package rule matches. The rule below is for what the preset's rules turn on.
+  "automerge": false,
   "packageRules": [
     {
       "description": "Renovate and GitHub heed only required checks, and `all-problems-judged` must stay optional for pull requests of people. Our automation merges instead, once every problem was judged",
