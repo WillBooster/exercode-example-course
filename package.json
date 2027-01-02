@@ -22,7 +22,7 @@
   },
   "dependencies": {
     "@exercode/problem-utils": "6.1.0",
-    "@exercode/problem-utils-browser": "3.0.1"
+    "@exercode/problem-utils-browser": "3.0.4"
   },
   "devDependencies": {
     "@willbooster/prettier-config": "10.4.0",
