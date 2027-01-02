@@ -1,8 +1,8 @@
 [tools]
 bun = "1.4.5"
 java = "zulu-25.36.205.0"
-kotlin = "2.4.10"
-gradle = "9.7.1"
+kotlin = "2.5.0"
+gradle = "9.9.4"
 android-sdk = "23.0"
 node = "26.15.1"
 ruby = "4.0.10"
