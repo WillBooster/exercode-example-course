@@ -6,7 +6,7 @@
       "name": "exercode-example-course",
       "dependencies": {
         "@exercode/problem-utils": "6.1.0",
-        "@exercode/problem-utils-browser": "3.0.1",
+        "@exercode/problem-utils-browser": "3.0.4",
       },
       "devDependencies": {
         "@willbooster/prettier-config": "10.4.0",
@@ -20,7 +20,7 @@
   "packages": {
     "@exercode/problem-utils": ["@exercode/problem-utils@6.1.0", "", { "dependencies": { "@willbooster/shared-lib": "12.4.1", "@willbooster/yaml": "1.0.2", "zod": "4.6.7" }, "bin": { "exercode-problem": "bin/exercode-problem.mjs" } }, "sha512-CFfGj5D7BJTEUYdKpbAkJ7LYP9bEnZkfPsk9fq7+AisB0YroFfXhb/9ORL+NeKoM+As5qA5sNeWZzLvIJRf5Gg=="],
 
-    "@exercode/problem-utils-browser": ["@exercode/problem-utils-browser@3.0.1", "", { "dependencies": { "@exercode/problem-utils": "6.1.0", "@willbooster/shared-lib": "12.4.1", "highlight.js": "11.13.0", "html-encoding-sniffer": "7.0.0", "marked": "18.4.2", "marked-cjk-friendly": "0.1.4", "marked-gfm-heading-id": "4.1.5", "prettier": "3.10.3", "prettier-plugin-organize-attributes": "1.0.0", "puppeteer": "26.3.0", "zod": "4.6.7" }, "bin": { "exercode-browser": "bin/exercode-browser.mjs" } }, "sha512-5THv72gUEHtpOfdaH3wqPXbh9tVM3lIv5EUJqBe+ZZrkAoxhaexcXcF/rq5fAKisT1W90GUYoy+VOIw+DWyXxg=="],
+    "@exercode/problem-utils-browser": ["@exercode/problem-utils-browser@3.0.4", "", { "dependencies": { "@exercode/problem-utils": "6.2.1", "@willbooster/shared-lib": "12.4.1", "highlight.js": "11.13.0", "html-encoding-sniffer": "7.0.0", "marked": "18.4.2", "marked-cjk-friendly": "0.1.4", "marked-gfm-heading-id": "4.1.5", "prettier": "3.10.3", "prettier-plugin-organize-attributes": "1.0.0", "puppeteer": "26.3.0", "zod": "4.6.7" }, "bin": { "exercode-browser": "bin/exercode-browser.mjs" } }, "sha512-vXW33OdKvw8uZ/UaPUO2HCsGQc7oYK7DCpMXsvyMdVfX6dSMKKYn5Swm5rTUeqfpM8fjOqYnKRpLGqs6fh9T6w=="],
 
     "@exodus/bytes": ["@exodus/bytes@1.15.1", "", { "peerDependencies": { "@noble/hashes": "^1.8.0 || ^2.0.0" }, "optionalPeers": ["@noble/hashes"] }, "sha512-S6mL0yNB/Abt9Ei4tq8gDhcczc4S3+vQ4ra7vxnAf+YHC02srtqxKKZghx2Dq6p0e66THKwR6r8N6P95wEty7Q=="],
 
@@ -359,6 +359,8 @@
     "zod": ["zod@4.6.7", "", {}, "sha512-g8W2D2kU6a8untc053fX1uVBKzM7yqAxW/3zwk83+6RyF2+SKOuV+c0wBDhUwzV1PaGapmZH+rmcUzPf+3CGwg=="],
 
     "zwitch": ["zwitch@1.0.5", "", {}, "sha512-V50KMwwzqJV0NpZIZFwfOD5/lyny3WlSzRiXgA0G7VUnRlqttta1L6UQIHzd6EuBY/cHGfwTIck7w1yH6Q5zUw=="],
+
+    "@exercode/problem-utils-browser/@exercode/problem-utils": ["@exercode/problem-utils@6.2.1", "", { "dependencies": { "@willbooster/shared-lib": "12.4.1", "@willbooster/yaml": "1.0.2", "zod": "4.6.7" }, "bin": { "exercode-problem": "bin/exercode-problem.mjs" } }, "sha512-NI0YR4p14VKBExexAU0BrCrNtwnSLimVf5GV639WH4MltWtW38yfx35o47syDA7u8VzzDOeS3c4P+U2FJz4Cyw=="],
 
     "@textlint/markdown-to-ast/@textlint/ast-node-types": ["@textlint/ast-node-types@15.8.0", "", {}, "sha512-5CiH9COYmovWmExQgs7763DzX6Gy9zjkjJ7JxCC95wyTcjwQn/8poNF6fv3qzRlmx8CRRde8DHr9FcgAAiPzgw=="],
 
