@@ -21,13 +21,13 @@
     "prepare": "(bun lefthook install || true) && (test ! -f .lefthook/normalize-bun-lockfile.sh || bash .lefthook/normalize-bun-lockfile.sh)"
   },
   "dependencies": {
-    "@exercode/problem-utils": "6.1.0",
+    "@exercode/problem-utils": "6.2.1",
     "@exercode/problem-utils-browser": "3.0.1"
   },
   "devDependencies": {
     "@willbooster/prettier-config": "10.4.0",
     "@willbooster/wb": "24.3.3",
-    "lefthook": "2.2.4",
+    "lefthook": "2.3.3",
     "prettier": "3.10.3",
     "prettier-plugin-java": "2.12.0"
   },
