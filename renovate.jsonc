@@ -1,4 +1,13 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "extends": ["github>WillBooster/willbooster-configs:renovate.jsonc"],
+  // For the lockfile maintenance, which has no package name to match. The rule below is for what the preset's rules turn on.
+  "automerge": false,
+  "packageRules": [
+    {
+      "description": "Renovate counts a skipped check as passed, and `all-problems-judged` is skipped if a changed problem was not judged. Our automation merges instead, once both judge checks succeeded",
+      "matchPackageNames": ["*"],
+      "automerge": false,
+    },
+  ],
 }
